@@ -83,5 +83,6 @@ figures/                 piano-roll plots
 * **Rondo alla Turca MIDI**: [Mutopia Project](https://www.ibiblio.org/mutopia/cgibin/piece-info.cgi?id=108), typeset by Rune Zedeler, public domain.
 * **Bach scores**: the [music21](https://github.com/cuthbertLab/music21) corpus. The Minuet in G was typed in by hand.
 * Audio comes from a small additive synth in the notebook, with no samples or soundfonts.
+* Built together with **[Claude](https://claude.ai)** (Anthropic). Claude wrote most of the code, ran the experiments in Colab and helped write this README.
 
 The code in this repository is under the [MIT License](LICENSE).
