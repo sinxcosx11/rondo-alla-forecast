@@ -1,30 +1,28 @@
-
-
-https://github.com/user-attachments/assets/85f1dea1-6573-4770-a2de-49f4c65dc930
-
-
-
-https://github.com/user-attachments/assets/44de5286-3d81-41bd-8ad5-4ccd3e0f6fe5
-
-
-
-https://github.com/user-attachments/assets/0265691f-553b-47c7-a034-8638fbf88650
-
 # Rondo alla Forecast
 
 **Google's time-series forecasting model tries to play Bach and Mozart.**
+
+*by [sinxcosx11](https://github.com/sinxcosx11) and [Claude](https://claude.ai)*
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sinxcosx11/rondo-alla-forecast/blob/main/rondo_alla_forecast.ipynb)
 
 What happens when you give a famous melody to a **time-series forecasting model** and ask it to play the rest?
 
-[TimesFM 3.0](https://github.com/google-research/timesfm) is Google's foundation model for forecasting: give it the past of any series and it predicts the future, zero-shot. A melody is a series too (one pitch per 16th note). So here it gets the first part of Bach and Mozart pieces and "composes" the continuation. Mostly it fails in funny ways. Once, it gets surprisingly close:
+[TimesFM 3.0](https://github.com/google-research/timesfm) is Google's foundation model for forecasting: give it the past of any series and it predicts the future, zero-shot. A melody is a series too (one pitch per 16th note). So here it gets the first part of Bach and Mozart pieces and "composes" the continuation. Mostly it fails in funny ways. Once, it gets surprisingly close. Turn the sound on and press play: Mozart plays the Rondo alla Turca refrain three times, then TimesFM hears it twice and plays the third time itself.
 
-![Rondo alla Turca refrain: heard twice, TimesFM plays it a third time](figures/refrain_x3.png)
+https://github.com/user-attachments/assets/44de5286-3d81-41bd-8ad5-4ccd3e0f6fe5
 
 ## Listen first
 
-All clips start with a few bars of the original, then the model takes over at the given second.
+**After 64 bars, Mozart brings the opening theme back. TimesFM doesn't remember it**, and its forecast melts into a slow chromatic staircase. The piano-roll trick fixes the wrong notes but still picks the wrong section:
+
+https://github.com/user-attachments/assets/85f1dea1-6573-4770-a2de-49f4c65dc930
+
+**Bach**: the C-major Prelude keeps its arpeggio but loses its harmony, and the Minuet in G gets stuck on a single note:
+
+https://github.com/user-attachments/assets/0265691f-553b-47c7-a034-8638fbf88650
+
+The individual clips are in [`audio/`](audio). Each starts with a few bars of the original, then the model takes over at the given second:
 
 | clip | what to listen for | TimesFM from |
 |---|---|---|
@@ -61,6 +59,8 @@ Score = % of grid steps (16th or 8th notes) where TimesFM plays the same pitch a
 
 \* best possible score from copying some earlier stretch of the piece: an upper bound for "remembering".
 
+![Rondo alla Turca refrain: heard twice, TimesFM plays it a third time](figures/refrain_x3.png)
+
 ![Theme return: one number per step vs piano roll](figures/theme_return.png)
 
 ## What's going on
@@ -89,12 +89,16 @@ data/                    Rondo alla Turca MIDI (public domain)
 figures/                 piano-roll plots
 ```
 
+## Authors
+
+* **[sinxcosx11](https://github.com/sinxcosx11)**: idea and direction. Picked the pieces, brought the Mozart score, suggested starting from the refrain, and did the listening.
+* **[Claude](https://claude.ai)** (Anthropic, Claude Opus 5.5): wrote the code, ran the experiments in Colab, made the figures and videos, and wrote this README.
+
 ## Credits
 
 * **TimesFM 3.0** by Google Research: [code](https://github.com/google-research/timesfm) under Apache-2.0. The 3.0 [weights](https://huggingface.co/google/timesfm-3.0-pytorch) are under a separate non-commercial license. They are not included here, and the notebook downloads them.
 * **Rondo alla Turca MIDI**: [Mutopia Project](https://www.ibiblio.org/mutopia/cgibin/piece-info.cgi?id=108), typeset by Rune Zedeler, public domain.
 * **Bach scores**: the [music21](https://github.com/cuthbertLab/music21) corpus. The Minuet in G was typed in by hand.
 * Audio comes from a small additive synth in the notebook, with no samples or soundfonts.
-* Built together with **[Claude](https://claude.ai)** (Anthropic). Claude wrote most of the code, ran the experiments in Colab and helped write this README.
 
 The code in this repository is under the [MIT License](LICENSE).
