@@ -1,3 +1,15 @@
+
+
+https://github.com/user-attachments/assets/85f1dea1-6573-4770-a2de-49f4c65dc930
+
+
+
+https://github.com/user-attachments/assets/44de5286-3d81-41bd-8ad5-4ccd3e0f6fe5
+
+
+
+https://github.com/user-attachments/assets/0265691f-553b-47c7-a034-8638fbf88650
+
 # Rondo alla Forecast
 
 **Google's time-series forecasting model tries to play Bach and Mozart.**
