@@ -2,8 +2,6 @@
 
 **Google's time-series forecasting model tries to play Bach and Mozart.**
 
-*by [sinxcosx11](https://github.com/sinxcosx11) and [Claude](https://claude.ai)*
-
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sinxcosx11/rondo-alla-forecast/blob/main/rondo_alla_forecast.ipynb)
 
 What happens when you give a famous melody to a **time-series forecasting model** and ask it to play the rest?
@@ -89,16 +87,12 @@ data/                    Rondo alla Turca MIDI (public domain)
 figures/                 piano-roll plots
 ```
 
-## Authors
-
-* **[sinxcosx11](https://github.com/sinxcosx11)**: idea and direction. Picked the pieces, brought the Mozart score, suggested starting from the refrain, and did the listening.
-* **[Claude](https://claude.ai)** (Anthropic, Claude Opus 5.5): wrote the code, ran the experiments in Colab, made the figures and videos, and wrote this README.
-
 ## Credits
 
 * **TimesFM 3.0** by Google Research: [code](https://github.com/google-research/timesfm) under Apache-2.0. The 3.0 [weights](https://huggingface.co/google/timesfm-3.0-pytorch) are under a separate non-commercial license. They are not included here, and the notebook downloads them.
 * **Rondo alla Turca MIDI**: [Mutopia Project](https://www.ibiblio.org/mutopia/cgibin/piece-info.cgi?id=108), typeset by Rune Zedeler, public domain.
 * **Bach scores**: the [music21](https://github.com/cuthbertLab/music21) corpus. The Minuet in G was typed in by hand.
 * Audio comes from a small additive synth in the notebook, with no samples or soundfonts.
+* I used **[Claude](https://claude.ai)** (Anthropic) to build this. It wrote most of the code, ran the experiments in Colab and helped with the figures, videos and this write-up.
 
 The code in this repository is under the [MIT License](LICENSE).
